@@ -1,0 +1,22 @@
+# Application-specific resumes and job descriptions
+applications/
+
+# Generated LaTeX files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Generated PDFs
+*.pdf
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db

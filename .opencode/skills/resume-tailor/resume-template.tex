@@ -1,0 +1,208 @@
+% ============================================================
+% UDAY KIRAN CHERRI - CYBERSECURITY RESUME
+% Minimal black-and-white LaTeX resume
+% A4 | pdfLaTeX | ATS-conscious single-column layout
+% ============================================================
+
+\documentclass[10pt,a4paper]{article}
+
+% ---------- Typography ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ---------- Page geometry ----------
+\usepackage[
+    top=0.50in,
+    bottom=0.48in,
+    left=0.58in,
+    right=0.58in
+]{geometry}
+
+% ---------- Layout and links ----------
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{tabularx}
+\usepackage{array}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=7000
+\exhyphenpenalty=7000
+\urlstyle{same}
+\raggedbottom
+
+% ---------- Section headings ----------
+% Strong, conventional LaTeX hierarchy: bold headings + thin black rule.
+\titleformat{\section}
+    {\normalsize\bfseries}
+    {}
+    {0pt}
+    {}[
+        \vspace{-2pt}\titlerule
+    ]
+\titlespacing*{\section}{0pt}{6.5pt}{3.5pt}
+
+% ---------- Bullet spacing ----------
+\setlist[itemize]{
+    leftmargin=13pt,
+    label=\textbullet,
+    itemsep=1.1pt,
+    topsep=1.5pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+% ---------- Reusable commands ----------
+% Standard resume bullet.
+\newcommand{\resumeItem}[1]{\item\small #1}
+
+% Education / experience heading: title, organization, date.
+% Tabularx keeps dates aligned without manual spacing.
+\newcommand{\resumeHeading}[3]{%
+    \noindent
+    \begin{tabularx}{\textwidth}{@{}Xr@{}}
+        \textbf{#1} & {\small\textit{#3}} \\
+        \multicolumn{2}{@{}l@{}}{{\small\textit{#2}}}
+    \end{tabularx}\par
+    \vspace{-2pt}
+}
+
+% Project heading: title, organization, technologies, URL.
+% GitHub link stays aligned to the right; metadata remains on its own line.
+\newcommand{\projectHeading}[4]{%
+    \vspace{2pt}
+    \noindent
+    \begin{tabularx}{\textwidth}{@{}Xr@{}}
+        \textbf{#1} & {\small\href{#4}{GitHub}}
+    \end{tabularx}\par
+    {\small\textit{#2}\enspace\textbar\enspace #3}\par
+    \vspace{-2.5pt}
+}
+
+% Skill category.
+\newcommand{\skill}[2]{\textbf{#1:} #2}
+
+% ============================================================
+% DOCUMENT
+% ============================================================
+\begin{document}
+
+% ---------- Header ----------
+\begin{center}
+    {\LARGE\bfseries UDAY KIRAN CHERRI}\par
+    \vspace{2pt}
+    {\small\bfseries APPLICATION SECURITY\enspace|\enspace AI SECURITY\enspace|\enspace SECURITY RESEARCH}\par
+    \vspace{4pt}
+    {\small
+        +91 93981 40415\enspace|\enspace
+        \href{mailto:cherriuday@gmail.com}{cherriuday@gmail.com}\enspace|\enspace
+        Hyderabad, India
+    }\par
+    \vspace{2pt}
+    {\small
+        \href{https://linkedin.com/in/uday-kiran-cherri}{LinkedIn}\enspace|\enspace
+        \href{https://github.com/UdayCherri}{GitHub}\enspace|\enspace
+        \href{https://udaycherri.github.io}{Portfolio}\enspace|\enspace
+        \href{https://cyb3r-bo1.github.io}{Security Blog}
+    }
+\end{center}
+\vspace{-4pt}
+
+% ---------- Summary ----------
+\section{SUMMARY}
+CS undergraduate focused on application security, AI security, and security research. Built security tooling spanning static analysis, runtime enforcement, and AI-agent security, with hands-on experience in web/API exploitation, vulnerability research, and security engineering.
+
+% ---------- Education ----------
+\section{EDUCATION}
+\resumeHeading
+    {B.Tech in Computer Science}
+    {RGUKT Nuzvid}
+    {2023 -- May 2027}
+
+% ---------- Skills ----------
+\section{SKILLS}
+\begin{itemize}
+    \resumeItem{\skill{Languages}{Python, TypeScript, Go, C++, Bash}}
+    \resumeItem{\skill{Application \& AI Security}{MCP Security, Interprocedural Taint Analysis, SAST/SCA, Vulnerability Analysis, Prompt Injection Detection, Runtime Policy Enforcement, LLM-assisted Security Analysis, Agentic AI}}
+    \resumeItem{\skill{Offensive Security}{Web \& API Exploitation, SQLi, XSS, SSRF, Deserialization, Burp Suite, Nmap, Metasploit, Hydra}}
+    \resumeItem{\skill{Reverse Engineering}{Ghidra, IDA, GDB, pwntools, Binary Analysis, Cryptanalysis, RSA, AES-CBC Padding Oracles}}
+    \resumeItem{\skill{AI Security Research}{Federated Learning, Flower, FedProx, SecAgg+, PyTorch Geometric, Heterogeneous GNNs, Continual Learning, GNNExplainer, SHAP}}
+    \resumeItem{\skill{Systems \& Infrastructure}{Docker, Docker Compose, GitHub Actions, PostgreSQL, FastAPI, Prometheus, Kubernetes, GCP}}
+\end{itemize}
+\vspace{-2pt}
+
+% ---------- Projects ----------
+\section{PROJECTS}
+
+\projectHeading
+    {MCP Sentinel - Security Scanner \& Runtime Guardrail}
+    {Independent Project}
+    {Python, FastAPI, Prometheus, GitHub Actions}
+    {https://github.com/CYB3R-BO1/AppSec-Project-1}
+\begin{itemize}
+    \resumeItem{Built an interprocedural taint-analysis engine tracing values across files and call chains to detect command injection, SQL injection, path traversal, and SSRF.}
+    \resumeItem{Built a fail-closed runtime proxy for AI agents and MCP servers with policy-as-code, host/path/SQL containment, \mbox{prompt-injection} detection, rate limiting, and Prometheus metrics.}
+    \resumeItem{Achieved 169 passing tests; added CI-enforced SARIF scanning, SBOM generation, pip-audit, mypy, and ruff, plus an automated end-to-end \mbox{prompt-injection-to-path-traversal} attack test.}
+\end{itemize}
+
+\projectHeading
+    {FedShield-CTI - Federated Intrusion Detection}
+    {RGUKT Nuzvid Research Team}
+    {Python, PyTorch Geometric, Flower}
+    {https://github.com/jack0sparrow1/fedshield-cti}
+\begin{itemize}
+    \resumeItem{Built a heterogeneous CTI graph layer integrating STIX 2.1, MITRE ATT\&CK, and network-flow data for multi-source intrusion correlation.}
+    \resumeItem{Integrated Private Set Intersection and SecAgg+ across three simulated organizations, reducing gradient-inversion \mbox{reconstruction} from 100\% to 0\%.}
+    \resumeItem{Improved detection by +0.19 macro F1 over isolated local training, with audit verification covering all 20 training rounds.}
+\end{itemize}
+
+\projectHeading
+    {HT-Manager - CTF Team Operations Platform}
+    {HackerTroupe, RGUKT Nuzvid}
+    {Python, discord.py, PostgreSQL, Docker, Azure}
+    {https://github.com/HackerTroupe/HT-Manager}
+\begin{itemize}
+    \resumeItem{Built and deployed a production Discord bot automating CTF event curation, workspace management, participation tracking, and result synchronization.}
+    \resumeItem{Implemented layered architecture across 19 slash commands with audit logging, automated cleanup, CI gating, and Docker Compose deployment on Azure.}
+\end{itemize}
+
+% ---------- Experience ----------
+\section{EXPERIENCE}
+\resumeHeading
+    {CTF Lead \& Security Operations Coordinator}
+    {HackerTroupe, RGUKT Nuzvid}
+    {May 2025 -- Present}
+\begin{itemize}
+    \resumeItem{Founded RGUKT Nuzvid's CTF team and grew it from 0 to 20+ members.}
+    \resumeItem{Applied web exploitation, binary reverse engineering, cryptanalysis, and OSINT automation across 50+ competitions.}
+    \resumeItem{Built the team's website and cloud-hosted automation tooling, reducing competition setup time by 50\%.}
+\end{itemize}
+
+% ---------- Achievements ----------
+\section{ACHIEVEMENTS}
+{\small
+\textbf{Top 5 Finalist} - OpenHack '25, IISc Bangalore\enspace|\enspace
+\textbf{1st} - Eve Spark '25, RGUKT Nuzvid AI Hackathon\par\vspace{1.5pt}
+\textbf{2nd} - CRACK-IN 1.0, CyberHive / GGITS\enspace|\enspace
+\textbf{13th} - CyberTEA 3.0, IIIT Sri City\enspace|\enspace
+\textbf{20th} - Hacker's Gambit 2025\par\vspace{1.5pt}
+\textbf{37th} - IIT Madras CTF\enspace|\enspace
+\textbf{7th} - gaslightCTF 2026}
+
+% ---------- Certifications ----------
+\section{CERTIFICATIONS \& TRAINING}
+{\small
+\textbf{ISC2} Certified in Cybersecurity (CC)\enspace|\enspace
+\textbf{TryHackMe} Top 6\%\enspace|\enspace
+\textbf{JPMorgan Chase} Cybersecurity Job Simulation\par\vspace{1.5pt}
+\textbf{Security Blue Team} - OSINT, Network Analysis, and Dark Web Operations}
+
+\end{document}
