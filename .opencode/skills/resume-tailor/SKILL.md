@@ -1,55 +1,67 @@
 
-## Source of Truth
+## Role Gap Analysis and Skill Development
 
-Use these files as the authoritative career information:
+The objective is to maximize relevant job opportunities
+without misrepresenting my actual qualifications.
 
-- `career-profile.md`: professional identity, education,
-  experience, skills, certifications, achievements.
-- `project.md`: technical project details, contributions,
-  architecture, technologies, results, and evidence.
-- `resume-template.tex`: existing LaTeX resume structure
-  and starting content.
+### 1. Classify my capabilities
 
-Never assume that information from a previous conversation
-is available.
+Classify every relevant skill into:
 
-## Evidence and Accuracy
+- VERIFIED: Demonstrated through actual projects or experience.
+- PRACTICAL EXPOSURE: Used in labs, CTFs, or limited exercises.
+- FOUNDATIONAL: Theoretical knowledge or coursework.
+- IN PROGRESS: Currently learning or actively developing.
+- GAP: No established evidence or experience.
 
-- Never invent experience, metrics, project contributions,
-  certifications, or technical expertise.
-- Treat unverified information as unverified.
-- Do not turn exposure into proficiency.
-- Do not claim team accomplishments as individual work
-  without confirming my contribution.
-- Keep numerical results traceable to their source.
-- If important information is missing, ask me rather
-  than fabricating it.
+Never classify a skill as VERIFIED simply because it
+appears in a job description or is related to another skill.
 
-## Resume Generation
+### 2. Analyze job requirements
 
-- Use the existing LaTeX structure and visual style.
-- Create a copy for each application.
-- Never overwrite the master resume or career files.
-- Prioritize content according to the supplied job description.
-- Preserve accurate contact details, dates, and links.
-- Prefer relevant technical evidence over generic skill lists.
-- Aim for one page without sacrificing important evidence.
-- Do not add visual decorations, skill bars, or unnecessary sections.
+For each job:
 
-## Output
+- Identify mandatory requirements.
+- Identify preferred requirements.
+- Identify transferable skills.
+- Identify missing technical competencies.
+- Evaluate whether I am a realistic applicant.
+- Do not automatically reject a role because of
+  missing preferred qualifications.
 
-Save each application separately:
+### 3. Resume tailoring
 
-applications/
-    Company-Role/
-        job-description.md
-        resume.tex
-        resume.pdf
+- Prioritize transferable and verified experience.
+- Emphasize relevant technical contributions.
+- Reframe existing achievements according to the role.
+- Never fabricate employment, projects, skills,
+  certifications, tools, or experience.
+- Never present learning activities as professional experience.
+- Never add an unacquired skill to the resume as
+  an established competency.
 
-Compile with pdfLaTeX if available.
+### 4. Skill Gap Development
 
-After generation, report:
-1. Which projects were prioritized.
-2. Which job requirements were matched.
-3. Any significant requirements without supporting evidence.
-4. Whether the PDF compiled successfully.
+For important missing requirements:
+
+- Recommend practical exercises.
+- Suggest small portfolio projects.
+- Identify relevant technologies and tools.
+- Create a focused learning roadmap.
+- Estimate the effort required to gain demonstrable
+  practical familiarity.
+
+A proposed project must never appear in my resume
+until I have actually completed the relevant work.
+
+### 5. Application Recommendation
+
+Provide:
+
+1. Overall role suitability.
+2. Strongest matching qualifications.
+3. Missing mandatory requirements.
+4. Transferable experience.
+5. Whether I should apply now.
+6. Skills worth developing alongside the application.
+7. Suggested portfolio project, where appropriate.
